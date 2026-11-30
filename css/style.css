@@ -269,6 +269,77 @@ section {
   white-space: nowrap; /* never split "1852–1893" across two lines */
 }
 
+/* ---------- Contact form ---------- */
+/* Line up the contact details and the form at the top */
+.contact-top {
+  align-items: start;
+}
+
+.contact-form {
+  background: white;
+  padding: 1.5rem;
+  border-top: 4px solid var(--brick);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form h2 {
+  margin-top: 0;
+  color: var(--brick);
+}
+
+/* Each label sits on its own line, above its box */
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin: 1rem 0 0.3rem;
+}
+
+/* The red star on required boxes */
+.required {
+  color: var(--brick);
+}
+
+/* Text boxes, drop-downs and the message box all look the same.
+   A comma between selectors applies one rule to all of them. */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box; /* include the padding in the 100% width */
+  padding: 0.6rem;
+  font: inherit;          /* use the page's font instead of the browser's */
+  border: 1px solid #c9c0b6;
+  border-radius: 4px;
+  background: white;
+}
+
+/* ":focus" is the box the visitor is typing in: outline it in brick red */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--brick);
+  border-color: var(--brick);
+}
+
+.contact-form button {
+  margin-top: 1.25rem;
+  border: 0;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;   /* show the "hand" pointer over the button */
+}
+
+/* The spam trap: moved off-screen so people never see it */
+.hidden-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Space between the form and the map below it */
+.contact-top + .map {
+  margin-top: 2.5rem;
+}
+
 /* ---------- Home page sections ---------- */
 /* Section headings centered over their content */
 .section-title {
