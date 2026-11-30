@@ -269,6 +269,76 @@ section {
   white-space: nowrap; /* never split "1852–1893" across two lines */
 }
 
+/* ---------- Home page sections ---------- */
+/* Section headings centered over their content */
+.section-title {
+  text-align: center;
+}
+
+/* "The Building": each fact is a tile, laid out in a grid */
+.facts {
+  list-style: none;   /* remove the bullet points */
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.facts li {
+  background: white;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.facts h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--brick);
+}
+
+.facts p {
+  margin: 0;
+}
+
+/* Photo captions: <figure> holds a photo, <figcaption> its caption */
+figure {
+  margin: 0;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-top: 0.5rem;
+}
+
+/* "Ready to Store With Us?" band */
+.call-to-action {
+  background: var(--brick);
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.call-to-action h2 {
+  margin-top: 0;
+}
+
+.call-to-action p {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+}
+
+/* A white button, for use on the brick-red band */
+.button.light {
+  background: white;
+  color: var(--brick);
+}
+
+.button.light:hover {
+  background: var(--cream);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--charcoal);
