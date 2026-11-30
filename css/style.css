@@ -235,6 +235,40 @@ section {
   border: 0;
 }
 
+/* ---------- Long stories (the History page) ---------- */
+/* A subtitle under a page heading */
+.tagline {
+  font-size: 1.2rem;
+  color: var(--brick);
+  font-style: italic;
+  margin-top: -0.5rem;
+}
+
+/* Long lines are tiring to read, so keep the story narrower than the page.
+   "ch" is the width of one character: about 70 characters per line. */
+.story {
+  max-width: 70ch;
+}
+
+.story section {
+  margin: 2rem 0;
+}
+
+.story h2 {
+  color: var(--brick);
+  border-bottom: 1px solid #ddd2c7;
+  padding-bottom: 0.4rem;
+}
+
+/* The dates beside each heading: smaller, grey and on the same line */
+.years {
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--muted);
+  margin-left: 0.5rem;
+  white-space: nowrap; /* never split "1852–1893" across two lines */
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--charcoal);
