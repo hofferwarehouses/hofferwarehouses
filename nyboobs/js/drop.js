@@ -1,7 +1,7 @@
 /*
   drop.js — THE ONLY FILE YOU EDIT TO RUN A DROP.
 
-  The site shows one "drop" at a time: one or two limited-edition shirts.
+  The site shows one "drop" at a time: one limited-edition shirt.
   When a drop is over, move its shirts into ARCHIVE (at the bottom) so
   people can see past designs, then fill in DROP with the next one.
 
@@ -10,18 +10,18 @@
 
 const DROP = {
   number: "001",                 // shown as "Drop 001"
-  title: "First Edition",        // a short name for this drop (or "")
-  note: "Two designs. Printed once. Never restocked.",  // one line under the title (or "")
+  title: "Puffy",                // a short name for this drop (or "")
+  note: "One shirt. One run. Never restocked.",  // one line under the title (or "")
 
-  // One or two shirts. To show just one, delete the second block.
+  // Usually one shirt. You can add a second block later if you ever want two.
   items: [
     {
-      name: "Wordmark Tee",
-      color: "Black",
+      name: "Puffy Tee",
+      color: "White",
       price: "$40",
-      edition: 50,               // how many exist; shown as "Edition of 50"
+      edition: 50,               // how many exist; shown as "Limited edition of 50"
       sizes: ["S", "M", "L", "XL", "2XL"],
-      image: "images/placeholder-black.svg",   // square image, about 1200 x 1200
+      image: "images/drop-001-puffy-tee.png",  // square image, about 1200 x 1200
 
       // Status, one of:
       //   "available"  shows the Buy button (needs buyLink below)
@@ -29,16 +29,6 @@ const DROP = {
       //   "soldout"    shows "Sold out"
       status: "soon",
       buyLink: "",               // Stripe Payment Link: https://buy.stripe.com/...
-    },
-    {
-      name: "Wordmark Tee",
-      color: "White",
-      price: "$40",
-      edition: 50,
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      image: "images/placeholder-white.svg",
-      status: "soon",
-      buyLink: "",
     },
   ],
 };

@@ -12,12 +12,12 @@ function safe(text) {
 
 function buyButton(item) {
   if (item.status === "available" && item.buyLink) {
-    return '<a class="button" href="' + safe(item.buyLink) + '">Buy — ' + safe(item.price) + '</a>';
+    return '<a class="button" href="' + safe(item.buyLink) + '">buy · ' + safe(item.price) + '</a>';
   }
   if (item.status === "soldout") {
-    return '<span class="button button-off">Sold out</span>';
+    return '<span class="button button-off">sold out</span>';
   }
-  return '<span class="button button-off">Coming soon</span>';
+  return '<span class="button button-off">coming soon</span>';
 }
 
 function itemHTML(item) {
@@ -38,7 +38,7 @@ function itemHTML(item) {
 
 // The current drop
 document.getElementById("drop-label").textContent =
-  "Drop " + DROP.number + (DROP.title ? " — " + DROP.title : "");
+  "drop " + DROP.number + (DROP.title ? " · " + DROP.title.toLowerCase() : "");
 document.getElementById("drop-note").textContent = DROP.note || "";
 
 const items = document.getElementById("drop-items");
@@ -52,7 +52,7 @@ if (ARCHIVE.length) {
     return (
       '<figure class="past">' +
         '<img src="' + safe(past.image) + '" alt="' + safe(past.name) + '" loading="lazy">' +
-        '<figcaption>Drop ' + safe(past.drop) + ' · ' + safe(past.name) + '<span>Sold out</span></figcaption>' +
+        '<figcaption>Drop ' + safe(past.drop) + ' · ' + safe(past.name) + '<span>sold out</span></figcaption>' +
       '</figure>'
     );
   }).join("");

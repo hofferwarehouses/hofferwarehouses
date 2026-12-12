@@ -1,9 +1,27 @@
 # NYBOOBS website
 
 The site for **nyboobs.com**: a very simple shop for limited-edition shirts,
-released in small **drops** of one or two shirts at a time. Each shirt is a
-new stylization of the NYBOOBS name, printed in a fixed number and never
+released one limited-edition shirt at a time. Each shirt is a new
+stylization of the nyboobs name, printed in a fixed number and never
 restocked.
+
+## The brand look
+
+Taken from the "06 · Puffy" brand sheet:
+
+| What            | Value     | Used for                          |
+|-----------------|-----------|-----------------------------------|
+| Greige          | `#c9c1b4` | page background                   |
+| Coral red       | `#e5494d` | logo, buy button                  |
+| Near-black      | `#111110` | text, the button's offset shadow  |
+| Mono type       | DM Mono (free Google font) | small labels, like "soft goods" |
+
+Logo files in `images/` (transparent backgrounds, cut from the brand sheet):
+- `logo.png`: the puffy wordmark with "soft goods" underneath.
+- `wordmark.png`: the wordmark alone, small, used in the header.
+
+These were cut from a picture inside the PDF. If you have the original
+vector logo (an .svg, or .ai exported to SVG), swap it in for sharper edges.
 
 It's plain HTML and CSS, hosted free on GitHub Pages. Checkout is handled by
 **Stripe Payment Links**, so there's no server, no database and no monthly shop
@@ -19,7 +37,7 @@ nyboobs/
 ├── css/style.css     ← the look (colors and spacing at the top)
 ├── js/drop.js        ← ★ THE CURRENT DROP: the only file you edit to sell
 ├── js/site.js        ← turns drop.js into the page (no need to edit)
-├── images/           ← shirt photos/mockups (placeholders for now)
+├── images/           ← logos and the shirt image
 ├── CNAME             ← tells GitHub Pages the domain: nyboobs.com
 ├── robots.txt, sitemap.xml ← for search engines
 ```
@@ -28,8 +46,8 @@ nyboobs/
 
 Everything is in `js/drop.js`:
 
-1. **Get ready.** Fill in the drop number, a title, a one-line note, and one or
-   two shirts (name, color, price, edition size, sizes, image). Set each
+1. **Get ready.** Fill in the drop number, a title, a one-line note, and the
+   shirt (name, color, price, edition size, sizes, image). Set each
    shirt's `status` to `"soon"`. The site shows the shirts with
    "Coming soon", which works as a teaser.
 2. **Launch.** Paste each shirt's Stripe link into `buyLink` and change
@@ -39,8 +57,8 @@ Everything is in `js/drop.js`:
    file, then replace the shirts in `DROP` with the new ones. The archive
    shows on the home page as soon as it has something in it.
 
-With one shirt, the page shows it large with the details beside it. With two,
-they sit side by side (stacked on phones).
+The shirt shows large with its details beside it (stacked on phones). If you
+ever do a two-shirt drop, add a second block and they sit side by side.
 
 ## Keeping editions truly limited
 
@@ -106,13 +124,13 @@ future date and any CVC, then make the real links with Test mode off.
 
 ## Step 4: Your designs
 
-- Make a square mockup (about 1200×1200) of each shirt. Printful's and
-  Printify's free mockup generators work well. Plain, light backgrounds
-  suit the site best.
-- Put the images in `images/` and point each shirt's `image` at them. Delete
-  the placeholder images when you're done with them.
-- To use one of your logos in the header instead of the text wordmark, see the
-  comment in the header of `index.html`.
+- `images/drop-001-puffy-tee.png` is a simple drawn mockup: a white tee with
+  the logo on the chest. Replace it with a real photo or mockup (Printful's
+  and Printify's free mockup generators work well) once you've picked the
+  blank shirt. Keep it square, about 1200×1200; a greige or light background
+  suits the site best. Use the same file name, or change `image` in `drop.js`.
+- Change `color`, `price` and `edition` in `drop.js` to your real numbers
+  (they're $40, White and 50 for now).
 
 ## Before you launch
 

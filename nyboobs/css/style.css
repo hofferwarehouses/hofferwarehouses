@@ -1,15 +1,20 @@
 /*
   style.css — the look of the whole NYBOOBS site.
-  Minimal on purpose: black type on white, lots of space, the shirts do the talking.
+
+  Taken from the "06 · Puffy" brand sheet: warm greige background, coral red,
+  near-black, and spaced-out monospace type like the "soft goods" line.
+  The black offset shadow on buttons echoes the logo's drop shadow.
 */
 
-/* ---------- Variables: change a value here and it changes everywhere ---------- */
+/* ---------- Brand colors: change a value here and it changes everywhere ---------- */
 :root {
-  --ink: #111111;        /* text, buttons */
-  --paper: #ffffff;      /* page background */
-  --soft: #f3f3f1;       /* background behind shirt images */
-  --muted: #777777;      /* secondary text */
-  --line: #e4e4e4;       /* thin divider lines */
+  --greige: #c9c1b4;     /* page background (exact color from the brand sheet) */
+  --greige-light: #d6cfc4; /* behind the shirt image */
+  --red: #e5494d;        /* logo red: buttons */
+  --ink: #111110;        /* logo shadow black: text */
+  --muted: #5e5850;      /* softer text (still readable on greige) */
+  --line: #b3ab9e;       /* thin divider lines */
+  --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
   --gutter: clamp(16px, 4vw, 48px);  /* page edge spacing: 16px on phones, more on big screens */
 }
 
@@ -19,7 +24,7 @@ body {
   margin: 0;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--greige);
   line-height: 1.5;
   min-height: 100vh;     /* keeps the footer at the bottom on short pages */
   display: flex;
@@ -30,13 +35,13 @@ main { flex: 1; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 
-/* Small uppercase label used above sections ("Drop 001", "Archive") */
+/* Small spaced-out monospace label, like "soft goods" in the logo */
 .eyebrow {
   margin: 0 0 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
 }
 
 /* ---------- Header ---------- */
@@ -46,29 +51,23 @@ a { color: inherit; }
   align-items: center;
   padding: 20px var(--gutter);
 }
-.wordmark {
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-.wordmark img { height: 28px; width: auto; }
+.wordmark img { height: clamp(30px, 5vw, 42px); width: auto; }
 .site-header nav a {
+  font-family: var(--mono);
   font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.3em;
   text-decoration: none;
 }
-.site-header nav a:hover { text-decoration: underline; }
+.site-header nav a:hover { color: var(--red); }
 
 /* ---------- The current drop ---------- */
-.drop { padding: clamp(24px, 6vw, 72px) var(--gutter) 64px; }
-.drop-note { margin: 0 0 32px; color: var(--muted); }
+.drop { padding: clamp(16px, 4vw, 48px) var(--gutter) 64px; }
+.drop-note { margin: 0 0 28px; color: var(--muted); }
 
 .drop-items { display: grid; gap: clamp(32px, 4vw, 56px); }
-/* Two shirts: side by side on wider screens, stacked on phones */
+/* Two shirts (if you ever do it): side by side on wider screens */
 .drop-items.pair { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-/* One shirt: big image with details beside it on wider screens */
+/* One shirt: big image with the details beside it on wider screens */
 .drop-items.single .item { max-width: 1100px; }
 @media (min-width: 800px) {
   .drop-items.single .item {
@@ -80,43 +79,53 @@ a { color: inherit; }
 }
 
 .item-image {
-  background: var(--soft);
-  aspect-ratio: 1 / 1;   /* every shirt image shows as a square */
+  background: var(--greige-light);
+  aspect-ratio: 1 / 1;   /* the shirt image always shows as a square */
 }
 .item-image img { width: 100%; height: 100%; object-fit: cover; }
 
 .item-info { padding-top: 16px; }
-.item-info h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.item-info h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
 .item-line {
   margin: 2px 0 12px;
   display: flex;
   justify-content: space-between;
   color: var(--muted);
 }
-.item-line span { color: var(--ink); }
-.item-small { margin: 0 0 4px; font-size: 0.85rem; color: var(--muted); }
+.item-line span { color: var(--ink); font-weight: 600; }
+.item-small {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
 
-/* ---------- Button ---------- */
+/* ---------- Button: red with the logo's black offset shadow ---------- */
 .button {
   display: block;
-  margin-top: 16px;
+  margin: 20px 5px 5px 0;   /* room for the shadow */
   padding: 14px;
   text-align: center;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--red);
+  color: #ffffff;
   text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  border-radius: 999px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
 }
-.button:hover { background: var(--paper); color: var(--ink); }
+.button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
 .button-off,
 .button-off:hover {
-  background: var(--paper);
+  background: transparent;
   color: var(--muted);
-  border-color: var(--line);
+  box-shadow: none;
+  transform: none;
+  border: 1px solid var(--line);
   cursor: default;
 }
 
@@ -132,16 +141,17 @@ a { color: inherit; }
   gap: 16px;
 }
 .past { margin: 0; }
-.past img { aspect-ratio: 1 / 1; object-fit: cover; background: var(--soft); opacity: 0.7; }
+.past img { aspect-ratio: 1 / 1; object-fit: cover; background: var(--greige-light); opacity: 0.75; }
 .past figcaption { margin-top: 8px; font-size: 0.8rem; }
-.past figcaption span { display: block; color: var(--muted); }
+.past figcaption span { display: block; color: var(--muted); font-family: var(--mono); }
 
 /* ---------- Text pages (Info, 404) ---------- */
 .text { padding: clamp(24px, 6vw, 72px) var(--gutter) 64px; max-width: 760px; }
 .lead { margin: 0 0 56px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.4; }
 .text dl { margin: 16px 0 0; }
-.text dt { font-weight: 600; margin-top: 20px; }
+.text dt { font-weight: 700; margin-top: 20px; }
 .text dd { margin: 2px 0 0; color: var(--muted); }
+.text a:hover { color: var(--red); }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -151,6 +161,9 @@ a { color: inherit; }
   gap: 8px 24px;
   padding: 24px var(--gutter);
   border-top: 1px solid var(--line);
-  font-size: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
+.site-footer a:hover { color: var(--red); }
